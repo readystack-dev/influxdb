@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:094911cbf3589f6a804c6dad91c52bed1270b569b77e1fa0e700fcf93765f31d
-config_digest=sha256:9388efa73529f21b35b50809e30e27d6f3cc4b79a38828f813d0d3aa4b442215
-tag=readystack/influxdb:v3.12.3-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:1bd7a76fec1f2bf88595f420c29fc0efaaa1fc79a4c24a9a70cea632cbf99f7a
+config_digest=sha256:b076f0a4395e3871d013c7fc214f3b641e3e86e8854aa21562347e4c2e84de47
+tag=readystack/influxdb:v3.12.3-CE-ubuntu24.04-r3
 probe_port=8181
 probe_path=/health
 probe_timeout=180

@@ -3,7 +3,7 @@
 # The upstream Rust toolchain (rustup's portable x86_64-unknown-linux-gnu dist) from the pinned official
 # image; the build stage below is ubuntu:24.04 and links against that distro's own libraries.
 FROM rust:1.98.1-bookworm@sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e AS rusttoolchain
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS build_influxdb3
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS build_influxdb3
 # build-stage tools (strategy.build_packages) installed offline from the
 # vendored deb closure — build.rs helpers like protoc live here.
 RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
@@ -18,11 +18,11 @@ WORKDIR /src
 COPY vendored/influxdb-src/ .
 ENV CARGO_NET_OFFLINE=true CARGO_HOME=/usr/local/cargo RUSTUP_TOOLCHAIN=1.98.1 RUSTUP_HOME=/usr/local/rustup PATH=/usr/local/cargo/bin:${PATH}
 ENV GIT_HASH=51f4ac865b8670e0d3555ae992639ec05ecc334e GIT_HASH_SHORT=51f4ac8 RUSTFLAGS="--cfg tokio_unstable" PYO3_PYTHON=/usr/bin/python3.12
-ARG SOURCE_DATE_EPOCH=1795644307
+ARG SOURCE_DATE_EPOCH=1796190728
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 RUN cargo build --release --offline --locked --bin influxdb3 && \
     cp target/release/influxdb3 /influxdb3 && /influxdb3 --version
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive INFLUXDB3_NODE_ID=node0 INFLUXDB3_OBJECT_STORE=file INFLUXDB3_DATA_DIR=/var/lib/influxdb3/data INFLUXDB3_HTTP_BIND_ADDR=0.0.0.0:8181 INFLUXDB3_DISABLE_AUTHZ=health INFLUXDB3_DISABLE_TELEMETRY_UPLOAD=true INFLUXDB3_PLUGIN_DIR=/var/lib/influxdb3/plugins INFLUXDB3_DISABLE_PACKAGE_MANAGEMENT=true INFLUXDB3_LOG_FILTER=info
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     set --; for f in /tmp/debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -32,7 +32,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1795644307
+ARG SOURCE_DATE_EPOCH=1796190728
 RUN groupadd -r -g 1500 influxdb3 && useradd -r -u 1500 -g influxdb3 -d /var/lib/influxdb3 -m influxdb3 && \
     mkdir -p /var/lib/influxdb3 /var/lib/influxdb3/data /var/lib/influxdb3/plugins && chown -R influxdb3:influxdb3 /var/lib/influxdb3 /var/lib/influxdb3/data /var/lib/influxdb3/plugins && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -46,7 +46,7 @@ LABEL org.opencontainers.image.licenses="MIT OR Apache-2.0"
 LABEL org.opencontainers.image.title="InfluxDB"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/influxdb"
 LABEL org.opencontainers.image.description="InfluxDB 3 Core 3.12.3 time-series database (MIT/Apache-2.0), compiled from source"
-LABEL org.opencontainers.image.version="v3.12.3-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="v3.12.3-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="influxdb"
 LABEL readystack.edition="CE"
