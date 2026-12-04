@@ -6,13 +6,13 @@
 
 # InfluxDB: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/influxdb:v3.12.3-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/influxdb:v3.12.3-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v3.12.3-CE-ubuntu24.04-r3](https://github.com/readystack-dev/influxdb/releases/tag/v3.12.3-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/influxdb/tags), manifest digest `sha256:1bd7a76fec1f2bf88595f420c29fc0efaaa1fc79a4c24a9a70cea632cbf99f7a`
+- Release: [v3.12.3-CE-ubuntu24.04-r4](https://github.com/readystack-dev/influxdb/releases/tag/v3.12.3-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/influxdb/tags), manifest digest `sha256:01dcc822e81fe61d2cd5a01a096fc417dcf4ac9c791ea94096e6abb985c55d89`
 - Product page: https://readystack.dev/products/influxdb
 - Source and build recipe: https://readystack.dev/products/influxdb/recipe
-- Build trail: https://readystack.dev/products/influxdb/trail/v3.12.3-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/influxdb/trail/v3.12.3-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=influxdb
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/influxdata/influ
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 90 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`influxdb3`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/influxdb.
@@ -45,7 +45,7 @@ InfluxDB is distributed under its upstream licence (MIT OR Apache-2.0); the kit 
 
 ## Download
 
-From the [v3.12.3-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/influxdb/releases/tag/v3.12.3-CE-ubuntu24.04-r3): `ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r3.tar.gz` (913.5 MB), SHA-256 `01e67be2f12d04574deab9bb69bea9e4d6872af01e2cf55c4bcc57667904dc03`.
+From the [v3.12.3-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/influxdb/releases/tag/v3.12.3-CE-ubuntu24.04-r4): `ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r4.tar.gz` (913.5 MB), SHA-256 `65da6a11042fb402ef799631027c6d37ed53d5f86e39c861dd929a49ef52a81b`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r3.tar.gz
-cd v3.12.3-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r4.tar.gz
+cd v3.12.3-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-influxdb-v3.12.3-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
