@@ -2,15 +2,17 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Finfluxdb-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/influxdb) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/influxdb)](https://hub.docker.com/r/readystack/influxdb)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Finfluxdb-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/influxdb) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/influxdb)](https://hub.docker.com/r/readystack/influxdb) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/influxdb) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # InfluxDB: ReadyStack build kit
 
 The offline build kit for the Docker image `readystack/influxdb:v3.12.3-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [v3.12.3-CE-ubuntu24.04-r5](https://github.com/readystack-dev/influxdb/releases/tag/v3.12.3-CE-ubuntu24.04-r5)
-- Image: [`docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/influxdb/tags), manifest digest `sha256:6405b4ab4eb4c42d35d2cadab66e678e15e563a80bba6a6f7194e8c4da9600ce`
+- Image: [`docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/influxdb/tags), manifest digest `sha256:e308fa213e64b7253787e989bd8fdc603ef96e13d122e6ba588be1f26905953b`
 - Product page: https://readystack.dev/products/influxdb
+- Source and build recipe: https://readystack.dev/products/influxdb/recipe
+- Build trail: https://readystack.dev/products/influxdb/trail/v3.12.3-CE-ubuntu24.04-r5
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=influxdb
 
 ## The image
@@ -26,6 +28,18 @@ InfluxDB is a database built to collect, process and store event and time series
 A typical use: A factory streams readings from its machine sensors every few seconds. InfluxDB ingests them as they arrive, a dashboard queries the latest values with SQL, and a Python plugin running inside the database reacts when a reading crosses a threshold.
 
 From the upstream project's own description: https://github.com/influxdata/influxdb, https://docs.influxdata.com/influxdb3/core/.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-26 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 90 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`influxdb3`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-12-26; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/influxdb.
 
 InfluxDB is distributed under its upstream licence (MIT OR Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
