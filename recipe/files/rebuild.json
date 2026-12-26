@@ -6,9 +6,9 @@
       "ref": "rust:1.98.1-bookworm@sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796335242,
-    "tree_hash": "sha256:258ec3f04273ad525e98c766dcbaa2afa711966111c67a98c62e5316c8386a3e"
+    "source_date_epoch": 1798251665,
+    "tree_hash": "sha256:a3426ff2bb1faa589ede35721efb2cdc309dde407e558557f3f9c87c5fdc2b35"
   },
   "probe": {
     "http_path": "/health",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:1240e500dc46f778d134c206bf040ad8d1dc8c485c5c15a1286c9c505abe9177",
-    "image_manifest_digest": "sha256:01dcc822e81fe61d2cd5a01a096fc417dcf4ac9c791ea94096e6abb985c55d89",
-    "name": "docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r4"
+    "config_digest": "sha256:8b4b02f574675253cfb202916bdd411ae254460bb440996f4381a1b860a17bf6",
+    "image_manifest_digest": "sha256:e308fa213e64b7253787e989bd8fdc603ef96e13d122e6ba588be1f26905953b",
+    "name": "docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r5"
   }
 }

@@ -1,14 +1,14 @@
 {
   "apt_refresh": [
     {
-      "min_version": "5.38.2-3.2ubuntu0.7",
+      "min_version": "5.38.2-3.2ubuntu0.9",
       "package": "perl-base",
-      "reason": "USN-9006-1: perl-base 5.38.2-3.2ubuntu0.6 -> 5.38.2-3.2ubuntu0.7"
+      "reason": "CVE-2026-139841, CVE-2026-139842, CVE-2026-139843, CVE-2026-139845 \u2026: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.9"
     },
     {
-      "min_version": "2.6.1-2ubuntu0.7",
+      "min_version": "2.6.1-2ubuntu0.10",
       "package": "libexpat1",
-      "reason": "USN-9196-1: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7"
+      "reason": "CVE-2026-141595, CVE-2026-141596, USN-9925-1: libexpat1 2.6.1-2ubuntu0.8 -> 2.6.1-2ubuntu0.10"
     },
     {
       "min_version": "3.0.13-0ubuntu3.18",
@@ -19,6 +19,71 @@
       "min_version": "3.0.13-0ubuntu3.18",
       "package": "openssl",
       "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.14",
+      "package": "libc-bin",
+      "reason": "CVE-2026-100290, CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.14"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.14",
+      "package": "libc6",
+      "reason": "CVE-2026-100290, CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 \u2026: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.14"
+    },
+    {
+      "min_version": "1:4.13+dfsg1-4ubuntu3.4",
+      "package": "login",
+      "reason": "CVE-2026-150246: login 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "1:4.13+dfsg1-4ubuntu3.4",
+      "package": "passwd",
+      "reason": "CVE-2026-150246: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "gcc-14-base",
+      "reason": "CVE-2026-102010: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libgcc-s1",
+      "reason": "CVE-2026-102010: libgcc-s1 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libstdc++6",
+      "reason": "CVE-2026-102010: libstdc++6 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "3.12.3-1ubuntu0.19",
+      "package": "libpython3.12-minimal",
+      "reason": "CVE-2026-0864, CVE-2026-103995, CVE-2026-114583, CVE-2026-115559 \u2026: libpython3.12-minimal 3.12.3-1ubuntu0.18 -> 3.12.3-1ubuntu0.19"
+    },
+    {
+      "min_version": "3.12.3-1ubuntu0.19",
+      "package": "libpython3.12-stdlib",
+      "reason": "CVE-2026-0864, CVE-2026-103995, CVE-2026-114583, CVE-2026-115559 \u2026: libpython3.12-stdlib 3.12.3-1ubuntu0.18 -> 3.12.3-1ubuntu0.19"
+    },
+    {
+      "min_version": "3.12.3-1ubuntu0.19",
+      "package": "libpython3.12t64",
+      "reason": "CVE-2026-0864, CVE-2026-103995, CVE-2026-114583, CVE-2026-115559 \u2026: libpython3.12t64 3.12.3-1ubuntu0.18 -> 3.12.3-1ubuntu0.19"
+    },
+    {
+      "min_version": "1.35+dfsg-3ubuntu0.5",
+      "package": "tar",
+      "reason": "CVE-2026-18477, CVE-2026-18508: tar 1.35+dfsg-3ubuntu0.4 -> 1.35+dfsg-3ubuntu0.5"
+    },
+    {
+      "min_version": "1.22.6ubuntu6.7",
+      "package": "dpkg",
+      "reason": "CVE-2026-91094: dpkg 1.22.6ubuntu6.6 -> 1.22.6ubuntu6.7"
+    },
+    {
+      "min_version": "1.5.5+dfsg2-2ubuntu0.1",
+      "package": "libzstd1",
+      "reason": "CVE-2026-124851: libzstd1 1.5.5+dfsg2-2build1.1 -> 1.5.5+dfsg2-2ubuntu0.1"
     }
   ],
   "binaries_from_component_images": [],
@@ -32,17 +97,17 @@
     }
   ],
   "build_method": "source-rebuild-rust",
-  "chain_id": 1460,
+  "chain_id": 1769,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "offline_builder"
     },
@@ -52,7 +117,7 @@
       "role": "rust_toolchain"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -84,9 +149,9 @@
     "rust_toolchain": "1.98.1",
     "rust_toolchain_image": "rust:1.98.1-bookworm",
     "rust_version_required": "1.98.1",
-    "source_date_epoch": 1796335242,
+    "source_date_epoch": 1798251665,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.12.3-CE-ubuntu24.04-r4 was cut (2026-12-03T22:00:42Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 51f4ac865b86, dated 2026-11-20T19:00:08Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v3.12.3-CE-ubuntu24.04-r5 was cut (2026-12-26T02:21:05Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 51f4ac865b86, dated 2026-11-20T19:00:08Z (source.commit_epoch).",
     "source_prep": [
       "B=core/iox_query_udf/build.rs && D=target/cfg_independent_downloads/iox_query_udf && grep -q 'join(\"cfg_independent_downloads\")' $B && grep -q 'join(\"iox_query_udf\")' $B && C=$(sed -n 's/^const COMMIT: &str = \"\\([0-9a-f]\\{40\\}\\)\";$/\\1/p' $B) && T=$(sed -n 's/^const BUILD_TIMESTAMP: &str = \"\\(.*\\)\";$/\\1/p' $B | sed 's/+00:00$//; s/:/-/g') && S=$(sed -n 's/^ *\"sha256:\\([0-9a-f]\\{64\\}\\)\";$/\\1/p' $B) && test -n \"$C\" && test -n \"$T\" && test -n \"$S\" && U=\"https://github.com/influxdata/datafusion-udf-wasm/releases/download/wasm-binaries%2F$T%2F$C\" && F=datafusion_udf_wasm_python.release.x86_64-unknown-linux-gnu.elf && mkdir -p $D && curl -fsSL --retry 5 -o $D/sha256sum.txt \"$U/sha256sum.txt\" && echo \"$S  $D/sha256sum.txt\" | sha256sum -c - && curl -fsSL --retry 5 -o \"$D/$F\" \"$U/$F\" && (cd $D && grep \"  $F\\$\" sha256sum.txt | sha256sum -c -)"
     ]
