@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1798251665,
-    "tree_hash": "sha256:a3426ff2bb1faa589ede35721efb2cdc309dde407e558557f3f9c87c5fdc2b35"
+    "source_date_epoch": 1798596582,
+    "tree_hash": "sha256:e3b97ba741bdc5086c005cf4acf00c93ff374bb0c221a09f9fd925a9b0c69292"
   },
   "probe": {
     "http_path": "/health",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:8b4b02f574675253cfb202916bdd411ae254460bb440996f4381a1b860a17bf6",
-    "image_manifest_digest": "sha256:e308fa213e64b7253787e989bd8fdc603ef96e13d122e6ba588be1f26905953b",
-    "name": "docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r5"
+    "config_digest": "sha256:208af84a08f8bd6b2aee53be59c5e881b7401b54f26847049dbb9ecc8e25a161",
+    "image_manifest_digest": "sha256:0f03438760b62a842c7335eb0f57d4ed962bc200e91251dd1bfaee49b493a2d1",
+    "name": "docker.io/readystack/influxdb:v3.12.3-CE-ubuntu24.04-r6"
   }
 }
